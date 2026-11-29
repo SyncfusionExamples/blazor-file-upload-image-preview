@@ -78,18 +78,23 @@
         public double Size { get; set; }
     }
 
-    public void onChange(UploadChangeEventArgs args)
+    public async Task onChange(UploadChangeEventArgs args)
     {
         files = new List<fileInfo>();
         foreach (var file in args.Files)
         {
-            var pathToSave = Path.Combine(Directory.GetCurrentDirectory(), "Images");
-            var fullPath = Path.Combine(pathToSave, file.FileInfo.Name);
-            byte[] bytes = file.Stream.ToArray();
+            if (file.File is null || file.FileInfo is null)
+            {
+                throw new InvalidOperationException("The selected file data is unavailable.");
+            }
+
+            using var memoryStream = new MemoryStream();
+            await file.File.OpenReadStream(file.File.Size).CopyToAsync(memoryStream);
+            byte[] bytes = memoryStream.ToArray();
             string base64 = Convert.ToBase64String(bytes);
-            files.Add(new fileInfo() { Path = @"data:image/" + file.FileInfo.Type + ";base64," + base64, Name = file.FileInfo.Name, Size = file.FileInfo.Size });
+            files.Add(new fileInfo() { Path = "data:" + file.File.ContentType + ";base64," + base64, Name = file.FileInfo.Name, Size = file.FileInfo.Size });
             content = new MultipartFormDataContent {
-                    { new ByteArrayContent(file.Stream.GetBuffer()), "\"upload\"", file.FileInfo.Name }
+                    { new ByteArrayContent(bytes), "\"upload\"", file.FileInfo.Name }
                 };
 
         }
