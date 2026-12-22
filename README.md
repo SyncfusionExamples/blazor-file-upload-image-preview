@@ -1,17 +1,40 @@
 # Blazor File Upload Image Preview
 
-This sample explains how to show image preview before upload the images using Syncfusion Blazor File Upload component.
+This sample explains how to show image preview before upload the images using Syncfusion [Blazor File Upload](https://www.syncfusion.com/blazor-components/blazor-file-upload) component.
 
 ## Prerequisites
 
-* Visual Studio 2022
+* [.NET SDK 10.0](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) or later
+* [Visual Studio 2026](https://visualstudio.microsoft.com/downloads/) or [Visual Studio Code](https://code.visualstudio.com/)
 
 ## How to run the project
 
+**Visual Studio 2026**:
+
 * Checkout this project to a location in your disk.
-* Open the solution file using the Visual Studio 2022.
-* Restore the NuGet packages by rebuilding the solution.
+* Open the project (`UploadImagePreview.csproj`) file.
+* Restore the NuGet packages.
 * Run the project.
+
+**Visual Studio Code**:
+
+* Clone or download this repository.
+* Open the repository folder in Visual Studio Code.
+* Open the integrated terminal.
+* Ensure that you are in the repository root directory where the `UploadImagePreview.csproj` file is located.
+* Restore the project dependencies:
+
+```bash
+dotnet restore
+```
+
+* Run the application:
+
+```bash
+dotnet run
+```
+
+Open the URL displayed in the terminal after the application starts.
 
 ## Overview
 
